@@ -1,0 +1,11 @@
+version: "3.8"
+
+services:
+  sframe-converter:
+    platform: linux/amd64   # <-- move here
+    build:
+      context: .
+      dockerfile: Dockerfile
+    volumes:
+      - ./data:/data   # Mount host folder containing SFrames
+    command: ["python", "/app/convert.py"]
